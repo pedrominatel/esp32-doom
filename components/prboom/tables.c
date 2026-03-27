@@ -135,12 +135,12 @@ void R_LoadTrigTables(void)
     }
 
     // Must correct endianness of every long loaded (!)
-#define CORRECT_TABLE_ENDIAN(tbl) \
-    for (n = 0; n<sizeof(tbl)/sizeof(tbl[0]); n++) tbl[n] = doom_swap_l(tbl[n])
+#define CORRECT_TABLE_ENDIAN(tbl, count) \
+    for (n = 0; n < (count); n++) tbl[n] = doom_swap_l(tbl[n])
 
-    CORRECT_TABLE_ENDIAN(finesine);
-    CORRECT_TABLE_ENDIAN(finetangent);
-    CORRECT_TABLE_ENDIAN(tantoangle);
+    CORRECT_TABLE_ENDIAN(finesine, 5 * FINEANGLES / 4);
+    CORRECT_TABLE_ENDIAN(finetangent, FINEANGLES / 2);
+    CORRECT_TABLE_ENDIAN(tantoangle, SLOPERANGE + 1);
     lprintf(LO_INFO, "corrected.");
   }
 }

@@ -50,10 +50,7 @@ void doomEngineTask(void *pvParameters)
 
 void app_main()
 {
-	int i;
 	const esp_partition_t* part;
-	spi_flash_mmap_handle_t hdoomwad;
-	esp_err_t err;
 
 	part=esp_partition_find_first(66, 6, NULL);
 	if (part==0) printf("Couldn't find wad part!\n");

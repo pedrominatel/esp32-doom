@@ -73,7 +73,7 @@
 #include "freertos/task.h"
 
 #include "esp_partition.h"
-#include "esp_spi_flash.h"
+#include "spi_flash_mmap.h"
 
 #ifdef __GNUG__
 #pragma implementation "i_system.h"
@@ -332,12 +332,5 @@ char* I_FindFile(const char* wfname, const char* ext)
 void I_SetAffinityMask(void)
 {
 }
-
-
-int access(const char *path, int atype) {
-    return 1;
-}
-
-
 
 

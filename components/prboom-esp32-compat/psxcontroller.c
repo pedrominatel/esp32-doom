@@ -73,7 +73,7 @@ static int psxSendRecv(int send) {
 
 static void psxDone() {
 	DELAY();
-	GPIO_REG_WRITE(GPIO_OUT_W1TS_REG, (1<<PSX_ATT));
+	GPIO.out_w1ts = (1<<PSX_ATT);
 }
 
 
@@ -101,19 +101,19 @@ void psxcontrollerInit() {
 			.mode=GPIO_MODE_OUTPUT, 
 			.pull_up_en=GPIO_PULLUP_DISABLE, 
 			.pull_down_en=GPIO_PULLDOWN_DISABLE, 
-			.intr_type=GPIO_PIN_INTR_DISABLE
+			.intr_type=GPIO_INTR_DISABLE
 		},{
 			.pin_bit_mask=(1<<PSX_DAT), 
 			.mode=GPIO_MODE_INPUT, 
 			.pull_up_en=GPIO_PULLUP_ENABLE, 
 			.pull_down_en=GPIO_PULLDOWN_DISABLE, 
-			.intr_type=GPIO_PIN_INTR_DISABLE
+			.intr_type=GPIO_INTR_DISABLE
 		}
 	};
 	gpio_config(&gpioconf[0]);
 	gpio_config(&gpioconf[1]);
 	
-	PIN_PULLUP_EN(PERIPHS_IO_MUX_GPIO27_U);
+	gpio_set_pull_mode(PSX_DAT, GPIO_PULLUP_ONLY);
 	//Send a few dummy bytes to clean the pipes.
 	psxSendRecv(0);
 	psxDone();
@@ -144,4 +144,3 @@ void psxcontrollerInit() {
 }
 
 #endif
-
